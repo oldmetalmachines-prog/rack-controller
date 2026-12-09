@@ -1,8 +1,8 @@
 # Build Workflow
-# Builds all firmware targets on self-hosted runner
+# Builds all firmware targets on GitHub-hosted runners
 #
 # Triggers: PR and push to main
-# Runner: ZimaBlade #1 (build runner)
+# Runner: GitHub-hosted ubuntu-latest (no self-hosted runner needed to build)
 
 name: Build
 
@@ -20,7 +20,7 @@ env:
 jobs:
   pio_build:
     name: Build ${{ matrix.target }}
-    runs-on: [self-hosted, linux, x64, build]
+    runs-on: ubuntu-latest
     
     strategy:
       fail-fast: false
@@ -212,7 +212,7 @@ jobs:
 
   idf_build_p4:
     name: Build ESP32-P4 (ESP-IDF)
-    runs-on: [self-hosted, linux, x64, build]
+    runs-on: ubuntu-latest
     if: false  # Skip until P4 hardware is available
     
     container:
@@ -289,7 +289,7 @@ jobs:
 
   build_summary:
     name: Build Summary
-    runs-on: [self-hosted, linux, x64, build]
+    runs-on: ubuntu-latest
     needs: [pio_build]
     if: always()
     

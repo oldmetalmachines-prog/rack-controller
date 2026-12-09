@@ -43,7 +43,7 @@ env:
 jobs:
   validate_deployment:
     name: Validate Deployment Request
-    runs-on: [self-hosted, linux, x64, build]
+    runs-on: ubuntu-latest
     
     outputs:
       is_valid: ${{ steps.validate.outputs.is_valid }}
@@ -117,8 +117,11 @@ jobs:
     name: Deploy ${{ matrix.target }} to ${{ inputs.environment }}
     runs-on: [self-hosted, linux, x64, hil]
     needs: [validate_deployment, production_approval]
+    # Gated off until a self-hosted HIL runner exists: set repo variable
+    # SELF_HOSTED_RUNNER_READY=true to enable flashing.
     if: |
       always() && 
+      vars.SELF_HOSTED_RUNNER_READY == 'true' &&
       needs.validate_deployment.result == 'success' &&
       (inputs.environment != 'production' || needs.production_approval.result == 'success')
     

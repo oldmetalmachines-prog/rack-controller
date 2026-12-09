@@ -6,8 +6,6 @@
 
 Automated firmware CI/CD pipeline for ESP32-based rack monitoring and control devices.
 
-Automated firmware CI/CD pipeline for ESP32-based rack monitoring and control devices.
-
 ## Overview
 
 This repository manages firmware for multiple ESP32 targets with a CI/CD pipeline featuring:
@@ -106,10 +104,15 @@ rack-controller/
 
 ## Self-Hosted Runners
 
-This project uses two self-hosted GitHub Actions runners:
+Firmware **builds run on GitHub-hosted `ubuntu-latest`** runners. Only the hardware
+jobs (HIL tests and flashing) need a self-hosted runner with USB access to the devices.
+Those jobs are **disabled** until you set the repository variable
+`SELF_HOSTED_RUNNER_READY=true` (Settings -> Secrets and variables -> Actions -> Variables).
 
-1. **Build Runner** - Compiles firmware (ZimaBlade #1 or similar)
-2. **HIL Runner** - Flashes and tests hardware (ZimaBlade #2 with USB access)
+Runner roles once one exists:
+
+1. **HIL Runner** - Flashes and tests hardware (labels `self-hosted, linux, x64, hil`)
+2. **Flash Runner** - Used by the manual `build-test-flash` workflow (labels `self-hosted, g3, usb-flash`)
 
 Quick setup:
 ```bash
