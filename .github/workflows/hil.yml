@@ -1,7 +1,7 @@
 # Hardware-in-the-Loop (HIL) Testing Workflow
 # Flashes real devices and validates boot contract
 #
-# Triggers: Manual (workflow_dispatch) or PR with 'hil-run' label
+# Triggers: Manual (workflow_dispatch) only (never on pull requests: public repo + self-hosted runner)
 # Runner: ZimaBlade #2 (HIL runner with device access)
 #
 # SAFETY FEATURES:
@@ -9,7 +9,7 @@
 # - Secrets from GitHub Secrets only
 # - Safe teardown on success/failure
 # - Sanitized logs (no secrets)
-# - Opt-in via PR label
+# - Manual trigger only
 
 name: HIL Tests
 
@@ -25,9 +25,8 @@ on:
           - all
           - s3
           - cyd
-  pull_request:
-    branches: [main]
-    # Only run if PR has 'hil-run' label (safety gate)
+  # NOTE: no pull_request trigger on purpose. This is a public repo, and PR code
+  # must never run on a self-hosted runner attached to real hardware.
 
 # Prevent concurrent HIL runs (device contention)
 concurrency:

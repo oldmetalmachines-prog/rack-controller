@@ -2,7 +2,7 @@ name: build-test-flash
 
 on:
   push:
-    branches: [ "master" ]
+    branches: [ "main" ]
   workflow_dispatch:
     inputs:
       do_flash:
