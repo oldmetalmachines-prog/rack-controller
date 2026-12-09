@@ -85,7 +85,9 @@ jobs:
     name: HIL Test ${{ matrix.target }}
     runs-on: [self-hosted, linux, x64, hil]
     needs: [check_hil_trigger]
-    if: needs.check_hil_trigger.outputs.should_run == 'true'
+    # Gated off until a self-hosted HIL runner exists: set repo variable
+    # SELF_HOSTED_RUNNER_READY=true to enable.
+    if: needs.check_hil_trigger.outputs.should_run == 'true' && vars.SELF_HOSTED_RUNNER_READY == 'true'
     
     strategy:
       fail-fast: false

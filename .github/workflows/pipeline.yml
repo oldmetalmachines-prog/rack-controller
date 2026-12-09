@@ -38,7 +38,9 @@ jobs:
 
   flash_on_g3:
     needs: build_and_test
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.do_flash == 'true' }}
+    # Gated off until a self-hosted runner exists: set repo variable
+    # SELF_HOSTED_RUNNER_READY=true to enable.
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.do_flash == 'true' && vars.SELF_HOSTED_RUNNER_READY == 'true' }}
     runs-on: [self-hosted, g3, usb-flash]
     steps:
       - uses: actions/checkout@v4
