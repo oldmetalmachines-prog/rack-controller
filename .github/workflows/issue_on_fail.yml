@@ -13,6 +13,9 @@ on:
     workflows: ["Build", "HIL Tests"]
     types:
       - completed
+    # Only open issues for failures on main. PR-branch failures are visible on the PR.
+    branches:
+      - main
 
 jobs:
   create_issue:

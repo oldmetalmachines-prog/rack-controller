@@ -9,7 +9,7 @@ Automated firmware CI/CD pipeline for ESP32-based rack monitoring and control de
 ## Overview
 
 This repository manages firmware for multiple ESP32 targets with a CI/CD pipeline featuring:
-- **Automated builds** via GitHub Actions on self-hosted runners
+- **Automated builds** via GitHub Actions on GitHub-hosted `ubuntu-latest` runners; HIL tests and flashing stay on self-hosted runners and are manual
 - **Hardware-in-the-Loop (HIL) testing** with real device flashing and validation
 - **Structured failure reporting** via auto-generated GitHub Issues
 - **Manual deployment gates** for staging/production flashing
